@@ -434,12 +434,16 @@
       }
     });
 
+    let latestData = {};
     onValue(baseRef, (snap) => {
-      const data = snap.val() || {};
-      renderAgents(data.agents || {});
-      renderMessages(data.messages || {});
-      renderTasks(data.tasks || {});
+      latestData = snap.val() || {};
+      renderAgents(latestData.agents || {});
+      renderMessages(latestData.messages || {});
+      renderTasks(latestData.tasks || {});
     });
+
+    // 발신자 선택을 바꾸면 내/남의 메시지 정렬을 다시 그린다
+    senderSelect.onchange = () => renderMessages(latestData.messages || {});
 
     function renderAgents(agents) {
       const zones = {
