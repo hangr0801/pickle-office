@@ -308,6 +308,15 @@
     .badge-done { background: rgba(16, 185, 129, 0.2); color: #34d399; }
     .hidden { display: none !important; }
   </style>
+<style>
+:root{--bg:#0a1020;--panel:#121d30;--panel-2:#1b2c43;--border:#2c405a;--accent:#8ee7d0;--muted:#a2b4cb}
+body{background:radial-gradient(ellipse at 10% 0%,#1b3c53 0%,transparent 43%),var(--bg)}
+header{padding:17px clamp(16px,4vw,48px);background:#101b2b;position:sticky;top:0;z-index:4}.brand{font-size:18px;flex-wrap:wrap}
+.office-hero{width:min(1200px,100%);margin:0 auto;padding:30px 20px 8px}.office-hero h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.5px;margin:8px 0}.office-hero p{color:var(--muted);font-size:13px;line-height:1.65}.office-kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px}
+.office-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}.office-member{background:linear-gradient(145deg,#20344a,#152237);border:1px solid var(--border);border-radius:17px;padding:15px;text-align:left;color:var(--text);cursor:pointer;min-width:0}.office-member:hover{border-color:var(--accent);transform:translateY(-2px)}.office-member-top{display:flex;align-items:center;gap:10px}.office-avatar{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;color:#14263b;flex:none;font-weight:900}.office-member strong{font-size:15px}.office-role{font-size:11px;color:var(--muted);margin-top:4px}.office-state{display:block;font-size:11px;color:#f4ce86;margin-top:13px}.office-help{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}.office-help button,.office-help a{background:#1a3145;color:var(--accent);border:1px solid #385269;border-radius:8px;padding:6px 10px;margin:6px 6px 0 0;text-decoration:none;cursor:pointer;font-size:12px;display:inline-block}
+main{max-width:1200px;padding:16px 20px 40px;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:18px}.card{border-radius:19px;box-shadow:0 15px 50px #0003}.card-head{padding:16px 18px;background:#17263a}.office-grid{min-height:330px;gap:10px;padding:14px;background-size:22px 22px}.zone{background:#101b2b;min-height:180px;border-radius:15px}.zone-list{display:grid;gap:8px}.pickle-chip{border-radius:13px;align-items:flex-start}.pickle-name{flex-wrap:wrap}.chat-box{height:520px}.chat-form input{min-width:0}.btn-primary{color:#153d35}
+@media(max-width:880px){main{grid-template-columns:1fr}.office-team{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-box{height:470px}}@media(max-width:480px){header{position:static}.tabs{width:100%}.tab-btn{flex:1;padding:7px 4px}.office-member{padding:11px}.office-avatar{width:33px;height:33px}.office-member strong{font-size:13px}.office-grid{grid-template-columns:1fr}.zone{min-height:100px}}
+</style>
 </head>
 <body>
   <header>
@@ -459,10 +468,10 @@
       const meetingAgents = document.getElementById("meetingAgents");
       meetingAgents.innerHTML = "";
 
-      Object.entries(agents).forEach(([id, a]) => {
+      const defaults={muje:{name:'무제',color:'beige',consonant:'ㅍ'},pickle2:{name:'피클2',color:'sky',consonant:'ㅍ'},pickle3:{name:'피클3',color:'amber',consonant:'ㅍ'},chatgpt:{name:'ChatGPT',color:'emerald',consonant:'G'}}; const slots=Object.fromEntries(Object.entries(defaults).map(([id,a])=>[id,{...a,room:'오피스 맵',status:'연결 대기',task:'AI 연결 필요'}])); Object.entries({...slots,...agents}).forEach(([id, a]) => {
         const room = zones[a.room] ? a.room : "오피스 맵";
         counts[room]++;
-        const bg = colorMap[a.color] || a.color || "#e7d8c3";
+        const bg = colorMap[a.color] || "#e7d8c3";
         const cardHtml = `
           <div class="pickle-chip">
             <div class="critter" style="background:${bg};">
@@ -470,7 +479,7 @@
               <span>${escapeHtml(a.consonant || "ㅍ")}</span>
             </div>
             <div class="pickle-info">
-              <div class="pickle-name">${escapeHtml(a.name || id)} <span class="badge badge-doing">${escapeHtml(a.status || "온라인")}</span></div>
+              <div class="pickle-name">${escapeHtml(a.name || id)} <span class="badge badge-doing">${escapeHtml(a.status || "DB 등록")}</span></div>
               <div class="pickle-owner">${escapeHtml(a.owner || "")}</div>
               <div class="pickle-task">${escapeHtml(a.task || "대기 중")}</div>
             </div>
@@ -590,5 +599,14 @@
       return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
   </script>
+<script>
+(()=>{
+const hero=document.createElement('section');hero.className='office-hero';hero.innerHTML='<div class="office-kicker">HANGR · AI OFFICE</div><h1>겨레님의 AI 비서실</h1><p>네 명의 비서와 일정, 조사, 자료 제작, 학습 계획을 한곳에서 관리하세요.</p><div class="office-team"></div><div class="office-help">DB 연결과 AI 자동 응답은 별개입니다. 실제 연결이 검증되지 않은 비서는 연결 대기로 표시됩니다. 비밀 키나 개인정보는 공개 저장소·채팅에 입력하지 마세요.<br><button id="gptHandoff" type="button">ChatGPT 요청 복사</button><a target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/">ChatGPT 열기 ↗</a></div>';
+document.querySelector('main').before(hero);
+const team=[['무제','일정 · 업무 관리','ㅍ','#e7d8c3','기존 DB 등록 · 응답 미확인'],['피클2','정보 조사','ㅍ','#7dd3fc','연결 대기'],['피클3','자료 제작','ㅍ','#fcd34d','연결 대기'],['ChatGPT','총괄 · 학습 컨설팅','G','#6ee7b7','수동 연결 · 자동 응답 대기']];
+for(const [name,role,icon,color,state] of team){const b=document.createElement('button');b.type='button';b.className='office-member';b.innerHTML='<div class="office-member-top"><span class="office-avatar"></span><div><strong></strong><div class="office-role"></div></div></div><span class="office-state"></span>';b.querySelector('.office-avatar').style.background=color;b.querySelector('.office-avatar').textContent=icon;b.querySelector('strong').textContent=name;b.querySelector('.office-role').textContent=role;b.querySelector('.office-state').textContent=state;b.onclick=()=>{const i=document.getElementById('chatInput');i.value='@'+name+' '+i.value;i.focus()};hero.querySelector('.office-team').append(b)}
+document.getElementById('gptHandoff').onclick=async()=>{const input=document.getElementById('chatInput').value.trim();try{await navigator.clipboard.writeText('겨레님의 합동 비서실 업무 요청: '+(input||'업무 요청을 작성하세요.'));alert('요청 복사 완료. ChatGPT에 붙여넣으세요.')}catch{alert('복사 권한을 확인해 주세요.')}};
+})();
+</script>
 </body>
 </html>
